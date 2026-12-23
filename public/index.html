@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Manage names in the TBH custom namespace.">
+  <meta name="description" content="Open and manage names in the TBH custom namespace.">
   <title>TBH Network — .tbh Registry</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--text:#edf3fb;--muted:#9aabc0;--accent:#72e0c0;--danger:#ff8e8e}
@@ -23,8 +23,20 @@
 <main>
   <div class="brand"><div class="mark">T</div><div><strong>TBH NETWORK</strong><div class="muted" style="font-size:12px">CUSTOM NAMESPACE REGISTRY</div></div></div>
   <h1>Your names.<br><span>Your namespace.</span></h1>
-  <p class="sub">A starter registry for the <strong>.tbh</strong> naming system.</p>
-  <div class="notice"><strong>Prototype notice:</strong> .tbh names are not yet public DNS domains. This dashboard registers names in this project's own directory; browser-wide resolution needs a compatible resolver or gateway.</div>
+  <p class="sub">A browser-compatible gateway for the <strong>.tbh</strong> naming system.</p>
+  <div class="notice"><strong>Universal gateway:</strong> Open registered .tbh names from this HTTPS website in supported modern browsers on desktop and mobile. Direct typing of a bare .tbh name into every browser's address bar is not available because .tbh is not a delegated public DNS domain.</div>
+
+  <section class="panel">
+    <h2 style="margin:0 0 4px">Open a .tbh website</h2>
+    <p class="muted" style="margin:0 0 16px">Enter a registered name. TBH Gateway will open its HTTPS destination.</p>
+    <form id="resolve-form">
+      <div class="row">
+        <div class="field"><label for="open-name">TBH name</label><input id="open-name" name="name" placeholder="example.tbh" autocomplete="url" required></div>
+        <div class="actions"><button type="submit">Open website</button></div>
+      </div>
+    </form>
+    <div class="muted" id="resolve-status" role="status" aria-live="polite"></div>
+  </section>
 
   <section class="panel">
     <h2 style="margin:0 0 4px">Register a .tbh name</h2>
