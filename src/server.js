@@ -107,6 +107,16 @@ const server = createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, name: name.toLowerCase() });
     }
 
+    if (req.method === "GET" && url.pathname === "/app.js") {
+      const script = await readFile(join(PUBLIC_DIR, "app.js"));
+      res.writeHead(200, {
+        "content-type": "text/javascript; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-cache"
+      });
+      return res.end(script);
+    }
+
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
       const html = await readFile(join(PUBLIC_DIR, "index.html"));
       res.writeHead(200, {
