@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { Registry } from "./registry.js";
+import { getResolverMetadata, resolveDomain } from "./resolver.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(ROOT, "..", "public");
@@ -51,6 +52,10 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
 
+    if (req.method === "GET" && (url.pathname === "/.well-known/tbh-resolver" || url.pathname === "/api/v1/resolver-info")) {
+      return sendJson(res, 200, getResolverMetadata(url.origin));
+    }
+
     if (req.method === "GET" && url.pathname === "/api/health") {
       return sendJson(res, 200, {
         ok: true,
@@ -67,9 +72,9 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && url.pathname.startsWith("/api/v1/resolve/")) {
       const name = decodeURIComponent(url.pathname.slice("/api/v1/resolve/".length));
-      const record = registry.get(name);
-      if (!record) return sendJson(res, 404, { error: "TBH name not found." });
-      return sendJson(res, 200, { name: record.name, target: record.target, gatewayPath: `/go/${encodeURIComponent(record.name)}` });
+      const result = resolveDomain(registry, name, url.origin);
+      if (!result) return sendJson(res, 404, { error: "TBH name not found.", namespace: ".tbh" });
+      return sendJson(res, 200, result);
     }
 
     if (req.method === "GET" && url.pathname.startsWith("/go/")) {
