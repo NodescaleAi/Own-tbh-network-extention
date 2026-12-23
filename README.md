@@ -32,6 +32,8 @@ The dashboard now includes a web app manifest and a service worker. On browsers 
 - [x] Admin-token protected registration and deletion
 - [x] Browser dashboard
 - [x] Resolver API (`GET /api/v1/resolve/:name`)
+- [x] Resolver discovery metadata (`GET /.well-known/tbh-resolver` and `GET /api/v1/resolver-info`)
+- [x] Shared resolver protocol module with absolute gateway URLs
 - [x] HTTP redirect gateway (`GET /go/:name`)
 - [x] Cross-browser gateway lookup form
 - [x] PWA manifest, app icons, and offline dashboard shell
@@ -63,7 +65,9 @@ When deployed behind an HTTPS hosting provider, use that provider's HTTPS gatewa
 
 - `GET /api/health` — service status
 - `GET /api/v1/domains` — list names
-- `GET /api/v1/resolve/:name` — resolve a name to its registered HTTPS target
+- `GET /api/v1/resolve/:name` — resolve a name to its registered HTTPS target and absolute gateway URL
+- `GET /.well-known/tbh-resolver` — machine-readable resolver discovery document
+- `GET /api/v1/resolver-info` — resolver protocol metadata
 - `GET /go/:name` — redirect to the registered HTTPS target
 - `POST /api/v1/domains` — register (requires admin bearer token)
 - `DELETE /api/v1/domains/:name` — delete (requires admin bearer token)
