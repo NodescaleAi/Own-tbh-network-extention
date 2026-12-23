@@ -34,6 +34,7 @@ The dashboard now includes a web app manifest and a service worker. On browsers 
 - [x] Resolver API (`GET /api/v1/resolve/:name`)
 - [x] HTTP redirect gateway (`GET /go/:name`)
 - [x] Cross-browser gateway lookup form
+- [x] PWA manifest, app icons, and offline dashboard shell
 - [ ] Direct address-bar resolution through a compatible resolver and trusted HTTPS naming design
 - [ ] Persistent production database and abuse controls
 
