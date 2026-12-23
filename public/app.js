@@ -3,11 +3,25 @@ const count = document.querySelector("#count");
 const status = document.querySelector("#status");
 const form = document.querySelector("#register-form");
 const submit = document.querySelector("#submit");
+const resolveForm = document.querySelector("#resolve-form");
+const resolveStatus = document.querySelector("#resolve-status");
 
 function setStatus(message, isError = false) {
   status.textContent = message;
   status.style.color = isError ? "var(--danger)" : "var(--accent)";
 }
+
+resolveForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#open-name");
+  const name = input.value.trim().toLowerCase();
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.tbh$/.test(name)) {
+    resolveStatus.textContent = "Enter a valid name such as example.tbh.";
+    return;
+  }
+  resolveStatus.textContent = "Opening through TBH Gateway…";
+  window.location.assign(`/go/${encodeURIComponent(name)}`);
+});
 
 async function loadDomains() {
   list.textContent = "Loading registry…";
