@@ -16,6 +16,16 @@ This gateway flow works through ordinary HTTPS navigation and does not require a
 
 **Not yet supported:** typing a bare `example.tbh` into every browser's address bar and having it resolve automatically. Browser DNS-over-HTTPS settings alone do not solve the TLS certificate and public DNS delegation requirements. A public TLD requires the appropriate ICANN/IANA process and root-zone delegation.
 
+
+## Install TBH Network as a web app
+
+The dashboard now includes a web app manifest and a service worker. On browsers that support PWA installation, users can install the TBH Network dashboard from the browser menu. Safari users may use the browser's **Add to Home Screen** option where available.
+
+- The dashboard shell can load from cache after its first successful visit.
+- Registry lookups and `/go/` redirects always require a network connection.
+- Serve the site over HTTPS in production; localhost is allowed for local development.
+- Install prompts and icon requirements vary by browser and operating system. This PWA does not enable bare `.tbh` address-bar resolution.
+
 ## Current milestone
 
 - [x] JSON-backed domain registry
