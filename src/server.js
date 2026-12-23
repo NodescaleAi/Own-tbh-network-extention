@@ -56,12 +56,33 @@ const server = createServer(async (req, res) => {
         ok: true,
         service: "TBH Network",
         namespace: ".tbh",
+        gateway: true,
         registeredNames: registry.list().length
       });
     }
 
     if (req.method === "GET" && url.pathname === "/api/v1/domains") {
       return sendJson(res, 200, { domains: registry.list() });
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/api/v1/resolve/")) {
+      const name = decodeURIComponent(url.pathname.slice("/api/v1/resolve/".length));
+      const record = registry.get(name);
+      if (!record) return sendJson(res, 404, { error: "TBH name not found." });
+      return sendJson(res, 200, { name: record.name, target: record.target, gatewayPath: `/go/${encodeURIComponent(record.name)}` });
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/go/")) {
+      const name = decodeURIComponent(url.pathname.slice("/go/".length));
+      const record = registry.get(name);
+      if (!record) return sendJson(res, 404, { error: "TBH name not found in the TBH registry." });
+      res.writeHead(302, {
+        location: record.target,
+        "cache-control": "no-store",
+        "referrer-policy": "no-referrer",
+        "x-content-type-options": "nosniff"
+      });
+      return res.end();
     }
 
     if (req.method === "GET" && url.pathname.startsWith("/api/v1/domains/")) {
