@@ -1,6 +1,6 @@
 {
   "name": "tbh-network",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "description": "Registry, resolver API and HTTPS redirect gateway for the .tbh namespace",
   "type": "module",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/registry.js && node --check public/app.js && node --check public/sw.js"
+    "check": "node --check src/server.js && node --check src/registry.js && node --check src/resolver.js && node --check public/app.js && node --check public/sw.js"
   },
   "license": "MIT"
 }
