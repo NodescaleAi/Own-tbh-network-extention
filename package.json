@@ -1,8 +1,8 @@
 {
   "name": "tbh-network",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
-  "description": "Open-source prototype registry and lookup API for the .tbh namespace",
+  "description": "Registry, resolver API and HTTPS redirect gateway for the .tbh namespace",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/registry.js"
+    "check": "node --check src/server.js && node --check src/registry.js && node --check public/app.js"
   },
   "license": "MIT"
 }
