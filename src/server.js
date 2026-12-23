@@ -107,6 +107,37 @@ const server = createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, name: name.toLowerCase() });
     }
 
+    if (req.method === "GET" && url.pathname === "/manifest.webmanifest") {
+      const manifest = await readFile(join(PUBLIC_DIR, "manifest.webmanifest"));
+      res.writeHead(200, {
+        "content-type": "application/manifest+json; charset=utf-8",
+        "cache-control": "no-cache",
+        "x-content-type-options": "nosniff"
+      });
+      return res.end(manifest);
+    }
+
+    if (req.method === "GET" && url.pathname === "/sw.js") {
+      const worker = await readFile(join(PUBLIC_DIR, "sw.js"));
+      res.writeHead(200, {
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-cache",
+        "service-worker-allowed": "/",
+        "x-content-type-options": "nosniff"
+      });
+      return res.end(worker);
+    }
+
+    if (req.method === "GET" && url.pathname === "/icon.svg") {
+      const icon = await readFile(join(PUBLIC_DIR, "icon.svg"));
+      res.writeHead(200, {
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=86400",
+        "x-content-type-options": "nosniff"
+      });
+      return res.end(icon);
+    }
+
     if (req.method === "GET" && url.pathname === "/app.js") {
       const script = await readFile(join(PUBLIC_DIR, "app.js"));
       res.writeHead(200, {
