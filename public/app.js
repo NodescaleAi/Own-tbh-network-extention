@@ -94,3 +94,10 @@ form.addEventListener("submit", async (event) => {
 
 document.querySelector("#refresh").addEventListener("click", loadDomains);
 loadDomains();
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" })
+      .catch((error) => console.warn("TBH offline shell registration failed:", error));
+  });
+}
