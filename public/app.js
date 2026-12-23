@@ -34,7 +34,12 @@ async function loadDomains() {
       target.target = "_blank";
       target.rel = "noopener noreferrer";
       target.textContent = domain.target;
-      info.append(name, target);
+      const gateway = document.createElement("a");
+      gateway.href = `/go/${encodeURIComponent(domain.name)}`;
+      gateway.textContent = "Open via TBH Gateway";
+      gateway.style.display = "block";
+      gateway.style.marginTop = "5px";
+      info.append(name, target, gateway);
       item.append(info);
       list.append(item);
     }
