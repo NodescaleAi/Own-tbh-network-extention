@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Manage names in the TBH custom namespace.">
+  <title>TBH Network — .tbh Registry</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--text:#edf3fb;--muted:#9aabc0;--accent:#72e0c0;--danger:#ff8e8e}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19334a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(960px,calc(100% - 32px));margin:48px auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #3b786e;border-radius:13px;color:var(--accent);font-weight:800;font-size:20px}
+    h1{font-size:clamp(32px,7vw,54px);letter-spacing:-2px;margin:28px 0 4px}h1 span{color:var(--accent)}.sub,.muted{color:var(--muted)}.notice{margin:24px 0;padding:14px 16px;border:1px solid #66542d;background:#332a19;border-radius:12px;color:#f4d99b}
+    .panel{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 16px 50px #0002}
+    .row{display:flex;gap:12px;flex-wrap:wrap}.field{display:grid;gap:6px;flex:1;min-width:210px}label{font-size:13px;color:var(--muted)}input{width:100%;background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus{border-color:var(--accent)}
+    button{border:0;border-radius:10px;padding:12px 17px;background:var(--accent);color:#08221c;font-weight:750;font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;align-items:end}
+    .domain{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.domain:last-child{border:0}.domain strong{display:block;overflow-wrap:anywhere}.domain a{color:var(--accent);text-decoration:none;font-size:13px;overflow-wrap:anywhere}.empty{padding:18px 0;color:var(--muted)}#status{min-height:24px;color:var(--accent);margin-top:12px}
+    footer{color:var(--muted);font-size:13px;margin:24px 2px}code{color:var(--accent)}
+    @media(max-width:560px){main{margin:28px auto}.panel{padding:17px}.domain{align-items:flex-start;flex-direction:column}.actions button{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">T</div><div><strong>TBH NETWORK</strong><div class="muted" style="font-size:12px">CUSTOM NAMESPACE REGISTRY</div></div></div>
+  <h1>Your names.<br><span>Your namespace.</span></h1>
+  <p class="sub">A starter registry for the <strong>.tbh</strong> naming system.</p>
+  <div class="notice"><strong>Prototype notice:</strong> .tbh names are not yet public DNS domains. This dashboard registers names in this project's own directory; browser-wide resolution needs a compatible resolver or gateway.</div>
+
+  <section class="panel">
+    <h2 style="margin:0 0 4px">Register a .tbh name</h2>
+    <p class="muted" style="margin:0 0 18px">Registration is protected by the server's admin token.</p>
+    <form id="register-form">
+      <div class="row">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="example.tbh" pattern="[A-Za-z0-9-]+\.tbh" required></div>
+        <div class="field"><label for="target">Website HTTPS URL</label><input id="target" name="target" type="url" placeholder="https://example.com" required></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><label for="token">Admin token (stays in this browser session)</label><input id="token" type="password" autocomplete="off" placeholder="Enter server admin token"></div>
+        <div class="actions"><button id="submit" type="submit">Register name</button></div>
+      </div>
+    </form>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row" style="align-items:center;justify-content:space-between"><div><h2 style="margin:0">Registered names</h2><div class="muted" id="count">Loading…</div></div><button id="refresh" type="button">Refresh</button></div>
+    <div id="domains" class="empty">Loading registry…</div>
+  </section>
+  <footer>TBH Network · Open source · Early development build</footer>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
